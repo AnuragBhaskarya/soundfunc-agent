@@ -1,5 +1,4 @@
-// Sequenced videos: "hook" (simple graphs, then the song) and "stems" (the
-// lead first, every other instrument alone, then together). One plan feeds the browser and the CLI.
+// Sequenced videos: simple graphs, the melody alone, then the song.
 import { Engine, SR, build, audible, freqOf, ymaxOf } from './engine.js';
 import { compileProgram, programText } from './program.js';
 import { FRAME, lockUnit } from './video-timing.js';
@@ -41,10 +40,6 @@ const WORDS = [
 const BACKING = /CHORD|STRING|PAD/, KICK = /KICK/, LOW = /BASS|808/, SNARE = /SNARE|CLAP/, UNNAMED = /^LAYER/, FILLER = /HAT|RIM|TICK/;
 const ORDER = [BACKING, KICK, LOW, SNARE, UNNAMED, FILLER];
 const rank = (name) => 1 + ORDER.findIndex((r) => r.test(name));
-// What stays when there is no room for everything. Tunes match none of ORDER.
-const KEEP = [KICK, LOW, { test: (name) => !rank(name) }, SNARE, BACKING, UNNAMED];
-const MAX_STEMS = 4, STEM_SECONDS = 16.5;
-
 const laneYs = (cur, i) => (i ? cur.curve.extraYs[i - 1] : cur.curve.ys);
 function medianHz(cur, i) {
   const hz = laneYs(cur, i).filter((y) => audible(y, ymaxOf(cur.view), cur.view[2])).map(freqOf).sort((a, b) => a - b);
@@ -67,25 +62,6 @@ export function stemGroups(cur, tracks) {
   }
   // The first lane carries the tune people know, so it always opens.
   return [...groups.values()].sort((a, b) => b.lanes.includes(0) - a.lanes.includes(0) || rank(a.name) - rank(b.name));
-}
-
-/**
- * The solos of a stems video with their length in bars. The lead opens with its
- * phrase, then only the instruments that hold a viewer, within STEM_SECONDS.
- */
-export function pickStems(groups, bars, bar, stemBars = 0) {
-  const fit = (seconds) => Math.min(bars, stemBars || ([4, 2, 1].find((n) => n <= bars && n * bar <= seconds) ?? 1));
-  const [lead, ...others] = groups;
-  const size = fit(4), picked = [{ ...lead, size: fit(6.6) }];
-  const keep = (g) => KEEP.findIndex((r) => r.test(g.name));
-  let seconds = picked[0].size * bar;
-  for (const g of others.filter((g) => !FILLER.test(g.name)).sort((a, b) => keep(a) - keep(b))) {
-    // One solo after the lead always fits, however slow the song.
-    if (picked.length >= MAX_STEMS || (picked.length > 1 && seconds + size * bar > STEM_SECONDS)) break;
-    picked.push({ ...g, size });
-    seconds += size * bar;
-  }
-  return picked.sort((a, b) => (b.name === lead.name) - (a.name === lead.name) || rank(a.name) - rank(b.name));
 }
 
 /** The beat drop is where the drums play. A song without named drums drops with its bass. */
@@ -163,7 +139,7 @@ export async function songPart({ display, defs, unit, bars, wave, space, tone, t
  */
 export async function buildReel({
   mode, cur: song, wave, space, tone, parts, passes = 2, repeats, render, tracks,
-  hooks = DEFAULT_HOOKS, tease = true, teaseBars = 0, flow = false, phrase = false, silence = 0, meme, stemBars = 0, names, bpmLabel = '',
+  hooks = DEFAULT_HOOKS, tease = true, teaseBars = 0, flow = false, phrase = false, silence = 0, meme, bpmLabel = '',
 }) {
   const engine = new Engine();
   const sections = [];
@@ -183,8 +159,7 @@ export async function buildReel({
   const { cur, bars, job, loop } = main;
   const length = loop.data.length, bar = length / bars, beat = bar / 4;
   const target = activeRms(loop.data);
-  const groups = (mode === 'stems' ? pickStems(main.groups, bars, bar / SR, stemBars) : main.groups)
-    .map((g, i) => ({ ...g, label: names?.[i]?.trim() || g.name }));
+  const { groups } = main;
 
   const scenes = [], clips = [];
   let at = 0;
@@ -195,40 +170,11 @@ export async function buildReel({
     clips.push({ start, ...clip });
   }
   const solo = async (group, s = main) => render({ ...s.job, muted: Array.from({ length: 1 + s.cur.curve.extraYs.length }, (_, i) => !group.lanes.includes(i)) });
-  // Start on the first beat where the instrument is already playing, in a
-  // window with most of its notes. No solo then opens on a rest.
-  function entry(data, size) {
-    const windows = [];
-    const energy = (from, n) => {
-      let sum = 0;
-      for (let i = Math.round(from); i < from + n; i++) sum += data[i] ** 2;
-      return sum;
-    };
-    for (let from = 0; from + size * bar <= length + 1; from += beat) {
-      windows.push({ from, all: energy(from, size * bar), start: energy(from, 0.06 * SR) / (0.06 * SR) });
-    }
-    const most = Math.max(...windows.map((w) => w.all));
-    const full = windows.filter((w) => w.all >= most / 2);
-    return Math.round((full.find((w) => w.start > most / (size * bar) / 4) ?? full[0]).from);
-  }
   // The tune has just played alone, so a quiet intro would only delay the drop.
   const toDrop = () => { if (hasDrop) sections.splice(0, sections.findIndex((s) => s.drop)); };
   const quiet = (seconds) => Math.max(1, Math.round(seconds * SR / FRAME)) * FRAME;
 
-  if (mode === 'stems') {
-    if (main.groups.length < 2) throw new Error('Stems need a track with at least two instruments.');
-    // A few at a time keeps phones and small laptops responsive.
-    for (let i = 0; i < groups.length; i += 3) {
-      const batch = groups.slice(i, i + 3);
-      const loops = await Promise.all(batch.map((group) => solo(group)));
-      for (const [j, group] of batch.entries()) {
-        const { size } = group, from = entry(loops[j].data, size);
-        add({ cur: stemCur(engine, cur, group.lanes), loop: loops[j], from, part: { box: group.label } },
-          { loop: loops[j], from, length: size * bar, gain: levelTo(loops[j], target * db(-3), 18), cut: true });
-      }
-    }
-    toDrop();
-  } else if (mode === 'hook') {
+  if (mode === 'hook') {
     for (const id of hooks) {
       // A saved graph comes in whole. The built-in ones are picked by name.
       const hook = id.src ? id : HOOKS.find((h) => h.id === id);
@@ -291,7 +237,7 @@ export async function buildReel({
     for (let pass = 0; pass < (phrase ? 1 : s.times); pass++, at += n) {
       clips.push({ start: at, loop: (!turn && !pass && first) || s.loop, from: 0, length: n, gain: 1 });
     }
-    scenes.push({ cur: s.cur, loop: s.loop, from: 0, part: mode === 'stems' && (s.drop || !hasDrop) ? { box: 'ALL TOGETHER' } : bpmLabel, drop: s.drop, start, end: at });
+    scenes.push({ cur: s.cur, loop: s.loop, from: 0, part: bpmLabel, drop: s.drop, start, end: at });
   }
 
   if (flow) {
@@ -330,7 +276,7 @@ export async function buildReel({
     reel: {
       engine, scenes,
       // Authorizes exactly this sequence on the hosted studio.
-      spec: [mode, passes, ...(mode === 'hook' ? [hooks, tease, silence, !!meme, ...(flow ? ['flow'] : []), ...(phrase ? ['phrase'] : [])] : [stemBars, groups.map((g) => g.label)]),
+      spec: [mode, passes, hooks, tease, silence, !!meme, ...(flow ? ['flow'] : []), ...(phrase ? ['phrase'] : []),
         sections.map((s) => [s.job.src, s.job.unit, s.times])],
     },
   };

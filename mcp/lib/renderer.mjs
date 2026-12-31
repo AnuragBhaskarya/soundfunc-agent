@@ -295,7 +295,7 @@ async function pickHooks(ids) {
   });
 }
 
-/** Renders a saved song as a hook or stems video. `part` limits it to some parts, in that order. */
+/** Renders a saved song as a hook video. `part` limits it to some parts, in that order. */
 export async function renderProjectVideo({ project, part, jobs, ...options }) {
   if (!options.range && !options.check) {
     // Each job draws its own stretch of frames. They only pay off on long videos.
@@ -344,7 +344,7 @@ export async function renderMedia({
   format = 'wav',
   outPath,
   brandMark = '',
-  mode = 'loop', parts, repeats, hooks, tease, teaseBars, flow, phrase, silence, stemBars, names, tracks, meme, headline, range, wavPath, check,
+  mode = 'loop', parts, repeats, hooks, tease, teaseBars, flow, phrase, silence, tracks, meme, headline, range, wavPath, check,
 }) {
   if (format === 'mp4' && brandMark !== '' && !validUsername(brandMark)) throw new Error('Invalid video username.');
   if (!outPath) throw new Error('outPath is required.');
@@ -367,7 +367,7 @@ export async function renderMedia({
     const cur = { ...b, src, bars, tone, curve: eng.curve(b.h) };
     const loop = mode === 'loop' ? studioLoop(eng, cur.h, cur.unit, cur.view, wave, bars, space, tone)
       : await buildReel({
-        mode, cur, wave, space, tone, passes, parts, repeats, hooks: hooks && await pickHooks(hooks), tease, teaseBars, flow, phrase, silence, stemBars, names, tracks, meme: meme && await loadMeme(meme), render: renderLoop,
+        mode, cur, wave, space, tone, passes, parts, repeats, hooks: hooks && await pickHooks(hooks), tease, teaseBars, flow, phrase, silence, tracks, meme: meme && await loadMeme(meme), render: renderLoop,
         bpmLabel,
       });
     if (loop.reel) passes = 1;

@@ -26,16 +26,16 @@ const HELP = `Three jobs (node mcp/studio.mjs ...)
        [--bpm 126] [--as-bpm 126] [--at SECONDS] [--drop-bars 8] [--whole-mix]
   song ID                              check again after editing projects/ID/remake.json
        [--start SEC] [--bpm BPM] [--loop-bars N] [--replace]
-  video ID --mode hook|stems --check   test the video in seconds
-  video ID OUT.mp4 --mode hook|stems   draw it
-       [--hooks line,tan,heart] [--meme FILE] [--names KICK,SNARE] [--passes N] [--repeats 1,1,2] [--phrase]
+  video ID --check                     test the video in seconds
+  video ID OUT.mp4                     draw it
+       [--hooks line,tan,heart] [--meme FILE] [--passes N] [--repeats 1,1,2] [--phrase]
   original ID "BRIEF" [--save]         compose something new
 More: node mcp/studio.mjs help`;
 const MORE = `
 Songs on a web page
   song-map                             print the script that measures a playing page
 More video options
-  [--mode loop] [--no-tease] [--tease-bars N] [--flow] [--stem-bars N] [--silence BEATS] [--dark] [--headline TEXT] [--handle NAME] [--jobs N]
+  [--mode loop] [--no-tease] [--tease-bars N] [--flow] [--silence BEATS] [--dark] [--headline TEXT] [--handle NAME] [--jobs N]
   paper ID OUT.mp4 [--headline TEXT]   3D paper world: melody alone, then the drop
        [--stills 1.5,4.2]              save those moments as pictures first
 Specialist
@@ -65,8 +65,8 @@ const { positionals: [command, file, slug], values: opts } = parseArgs({
     bpm: { type: 'string' }, start: { type: 'string' }, bars: { type: 'string', default: '2' },
     subdiv: { type: 'string', default: 'auto' }, seconds: { type: 'string' },
     side: { type: 'boolean' }, tuning: { type: 'string' },
-    mode: { type: 'string', default: 'hook' }, hooks: { type: 'string' }, names: { type: 'string' }, passes: { type: 'string' }, repeats: { type: 'string' }, silence: { type: 'string' }, 'tease-bars': { type: 'string' }, flow: { type: 'boolean' }, phrase: { type: 'boolean' }, 'whole-mix': { type: 'boolean' }, 'as-bpm': { type: 'string' }, at: { type: 'string' }, 'drop-bars': { type: 'string' },
-    'stem-bars': { type: 'string' }, 'no-tease': { type: 'boolean' }, meme: { type: 'string' }, dark: { type: 'boolean' }, headline: { type: 'string' }, handle: { type: 'string' }, check: { type: 'boolean' }, jobs: { type: 'string' },
+    mode: { type: 'string', default: 'hook' }, hooks: { type: 'string' }, passes: { type: 'string' }, repeats: { type: 'string' }, silence: { type: 'string' }, 'tease-bars': { type: 'string' }, flow: { type: 'boolean' }, phrase: { type: 'boolean' }, 'whole-mix': { type: 'boolean' }, 'as-bpm': { type: 'string' }, at: { type: 'string' }, 'drop-bars': { type: 'string' },
+    'no-tease': { type: 'boolean' }, meme: { type: 'string' }, dark: { type: 'boolean' }, headline: { type: 'string' }, handle: { type: 'string' }, check: { type: 'boolean' }, jobs: { type: 'string' },
     'loop-bars': { type: 'string' },
   },
 });
@@ -296,13 +296,13 @@ try {
     const code = await readFile(new URL('./song-map.js', import.meta.url), 'utf8');
     process.stdout.write((await transform(code, { minify: true, target: 'es2022' })).code);
   } else if (command === 'video' && file && (slug || opts.check)) {
-    // Hook and stems videos share the browser's sequencer and picture code.
+    // Hook videos share the browser's sequencer and picture code.
     const { renderProjectVideo } = await import('./lib/renderer.mjs');
     const [project, part] = file.split('/');
     const made = await renderProjectVideo({
       project, part, outPath: slug ? path.resolve(slug) : 'check.mp4', check: opts.check, jobs: opts.jobs && Number(opts.jobs), mode: opts.mode, theme: opts.dark ? 'dark' : 'light',
-      hooks: opts.hooks?.split(','), names: opts.names?.split(','), tease: !opts['no-tease'] && !opts.flow, flow: opts.flow, phrase: opts.phrase, teaseBars: Number(opts['tease-bars'] ?? 0),
-      passes: Number(opts.passes ?? 2), repeats: opts.repeats?.split(',').map(Number), silence: Number(opts.silence ?? 0), stemBars: Number(opts['stem-bars'] ?? 0),
+      hooks: opts.hooks?.split(','), tease: !opts['no-tease'] && !opts.flow, flow: opts.flow, phrase: opts.phrase, teaseBars: Number(opts['tease-bars'] ?? 0),
+      passes: Number(opts.passes ?? 2), repeats: opts.repeats?.split(',').map(Number), silence: Number(opts.silence ?? 0),
       meme: opts.meme && path.resolve(opts.meme), headline: opts.headline, brandMark: opts.handle ?? '',
     });
     console.log(JSON.stringify(made, null, opts.check ? 1 : 0));

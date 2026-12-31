@@ -55,7 +55,6 @@ if ! $light; then
   else say 'Installing the song splitter (about 1 GB, a few minutes)'; node mcp/studio.mjs song-setup; fi
 fi
 
-say 'Testing a hook video and a stems video'
-node mcp/studio.mjs video hardtekk-sessions/relay --mode hook --check >/dev/null
-node mcp/studio.mjs video hardtekk-sessions/relay --mode stems --check >/dev/null
+say 'Testing a video'
+node mcp/studio.mjs video hardtekk-sessions/relay --check >/dev/null
 printf '\nREADY\n'

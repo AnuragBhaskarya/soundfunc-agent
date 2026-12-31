@@ -11,7 +11,7 @@ The words an original beat understands. Leave out `--save` to try an idea first:
 | Size | `142 bpm`, `2 bars` (1 to 4 per section), `three notes` |
 | Feel | `high energy`, `steady pulse`, `harmony`, `one beat gap`, `long bass tail` |
 
-- `dreamcore` and `backroom` are soft. Leave the bass words out. They have too few instruments for a stems video, so suggest a hook video.
+- `dreamcore` and `backroom` are soft. Leave the bass words out.
 - What makes a beat land: two to four notes that a listener can hum, a rest before the drop, and one bass that follows the kick.
 
 Good starting points:

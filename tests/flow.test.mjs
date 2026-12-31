@@ -1,4 +1,4 @@
-// What a new user does: describe a beat, then get a hook or a stems video of it.
+// What a new user does: describe a beat, then get a video of it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -9,16 +9,14 @@ import { promisify } from 'node:util';
 import { listProjects, PROJECTS_DIR, syncIndex } from '../mcp/lib/projects.mjs';
 
 const run = promisify(execFile);
-test('a described beat becomes a hook and a stems video', async () => {
+test('a described beat becomes a video', async () => {
   const memory = await mkdtemp(path.join(tmpdir(), 'sf-flow-')), id = 'flow-test-' + process.pid;
   const studio = (...args) => run(process.execPath, ['mcp/studio.mjs', ...args], { env: { ...process.env, SF_MEMORY_DIR: memory } });
   try {
     await studio('original', id, 'dark hardtekk, 142 bpm, three notes, bell lead, distorted bass, intro then build then drop', '--save');
-    for (const mode of ['hook', 'stems']) {
-      const made = JSON.parse((await studio('video', id, '--mode', mode, '--check')).stdout);
-      assert.equal(made.problems, undefined, JSON.stringify(made.problems));
-      assert.ok(made.dropAt > 3 && made.scenes.some((s) => s.drop));
-    }
+    const made = JSON.parse((await studio('video', id, '--check')).stdout);
+    assert.equal(made.problems, undefined, JSON.stringify(made.problems));
+    assert.ok(made.dropAt > 3 && made.scenes.some((s) => s.drop));
   } finally {
     await rm(path.join(PROJECTS_DIR, id), { recursive: true, force: true }); await rm(memory, { recursive: true, force: true });
     await syncIndex();

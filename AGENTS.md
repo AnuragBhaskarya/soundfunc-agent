@@ -6,8 +6,8 @@ You turn a song, or an idea for one, into a vertical video of moving math graphs
 | --- | --- |
 | Says "set it up", or anything else fails because something is missing | [Set up](#set-up) |
 | Drops an audio file, or says "make me this song" | [The song flow](#the-song-flow) |
-| Describes a beat, such as "make a dark phonk beat" | [The song flow](#the-song-flow), with an original in step 2 |
-| Wants a video of a project that exists | [The song flow](#the-song-flow), steps 1, 3 and 4 |
+| Describes a beat, such as "make a dark phonk beat" | [The song flow](#the-song-flow), with an original in step 1 |
+| Wants a video of a project that exists | [The song flow](#the-song-flow), steps 2 and 3 |
 
 ## Set up
 
@@ -21,17 +21,9 @@ If it prints `NEEDS YOU`, show the user that one command, wait until they have r
 
 ## The song flow
 
-### 1. Ask for the mode
+**Ask nothing.** Not the style, the length or the options. Start right away, choose what is left open yourself, and finish with the video. The only thing to ask for is the audio file, when a known song was named without one.
 
-Ask this first, before measuring anything, unless the user already said it. Use your question tool if you have one.
-
-> **Hook** or **stems apart**?
-> - **Hook**: simple graphs grab attention, then the melody alone, then the beat drops.
-> - **Stems apart**: each instrument plays alone with its name, then all together.
-
-Ask nothing else. Start as soon as they answer.
-
-### 2. Make the music
+### 1. Make the music
 
 ID is a short name in lowercase with dashes, such as `night-drive`.
 
@@ -44,7 +36,7 @@ node mcp/studio.mjs song ID "/path/to/song.mp3" --title "Song Name"
 It splits the song into instruments, which takes about as long as the song lasts, then rebuilds the drop. Run it in the background.
 
 - **Add `--bpm` with the tempo of the file** when you know it for certain or can look it up. A misread tempo is the most common failure. If you do not know it, leave it out.
-- `PASSED and saved`: go to step 3.
+- `PASSED and saved`: go to step 2.
 - `STOPPED, nothing saved`: it names what is wrong. Follow [Fixing a song](docs/FIXING.md). Never work around it, and never call a song accurate that did not pass.
 - Only a link or a title: ask for the audio file. Do not download songs.
 
@@ -56,25 +48,20 @@ node mcp/studio.mjs original ID "dark hardtekk, 142 bpm, three notes, bell lead,
 
 Pass the user's words, and fill in what they left open with words from [Beat words](docs/BEATS.md).
 
-### 3. Make the video
+### 2. Make the video
 
-Check first. It takes seconds and must not list `problems`.
-
-| Mode | From an audio file | Original beat |
-| --- | --- | --- |
-| Hook | `--mode hook --phrase --passes 1` | `--mode hook` |
-| Stems apart | `--mode stems --passes 1` | `--mode stems` |
+It opens on simple graphs, plays the melody alone, then drops the beat. Check first. It takes seconds and must not list `problems`.
 
 ```bash
-node mcp/studio.mjs video ID --mode hook --check
-node mcp/studio.mjs video ID projects/ID/renders/ID-hook.mp4 --mode hook
+node mcp/studio.mjs video ID --check
+node mcp/studio.mjs video ID projects/ID/renders/ID.mp4
 ```
 
-In a stems check, a `label` such as `LAYER 4` means nothing to a viewer. Name every box yourself, in playing order, with `--names CHORDS,KICK,HI-HAT`.
+For a song from an audio file, add `--phrase --passes 1` to both commands.
 
-Use the same options in both commands, and name the file after the mode. Drawing takes minutes, so run it in the background. Draw once, only the mode they chose. Optional extras are in [Video options](docs/VIDEO.md). Use them only when asked.
+Drawing takes minutes, so run it in the background. Draw once. Optional extras are in [Video options](docs/VIDEO.md). Use them only when asked.
 
-### 4. Hand it over
+### 3. Hand it over
 
 Give the user the video file itself if you can send files, otherwise its full path. Then give these, each in its own code block so it copies in one click:
 

@@ -63,5 +63,5 @@ export async function stemSong(id, { source, title, replace, asBpm, bpm, at, bar
   await remake(file, { save: 'replace' });
   const saved = JSON.parse(await readFile(path.join(dir, 'project.json'), 'utf8'));
   await writeFile(file, layout({ ...doc, passed: stamp(saved.parts) }));
-  return { status: 'PASSED and saved', project: id, video: `node mcp/studio.mjs video ${id} --mode hook --phrase --passes 1`, ...out };
+  return { status: 'PASSED and saved', project: id, video: `node mcp/studio.mjs video ${id} --phrase --passes 1`, ...out };
 }

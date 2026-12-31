@@ -12,10 +12,7 @@ Open [Claude Code](https://claude.com/claude-code) and say:
 Clone https://github.com/AnuragBhaskarya/soundfunc-agent and set it up for me
 ```
 
-Then drop in an audio file and say **"make me this song"**, or describe a beat: **"make a dark phonk beat with a cowbell"**. Claude asks one question:
-
-- **Hook**: simple graphs grab attention, then the melody alone, then the beat drops.
-- **Stems apart**: each instrument plays alone with its name, then all together.
+Then drop in an audio file and say **"make me this song"**, or describe a beat: **"make a dark phonk beat with a cowbell"**. The video opens on simple graphs that grab attention, then the melody plays alone, then the beat drops.
 
 You get the video, an Instagram caption, and a YouTube title, description and tags. Other coding agents can follow the same [instructions](AGENTS.md).
 
