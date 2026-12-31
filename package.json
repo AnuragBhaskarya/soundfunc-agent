@@ -2,6 +2,7 @@
   "name": "soundfunc-agent",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Make beats and vertical music videos out of math, by talking to Claude.",
   "type": "module",
   "engines": { "node": ">=22.19" },

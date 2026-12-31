@@ -29,4 +29,4 @@ Everything runs on your computer. Your songs are not uploaded.
 
 - It rebuilds the main part of a song, not the whole track, and it says so when the result is not close enough.
 - Remaking a song does not give you rights to it. Credit the artist. A platform may still claim or block the video.
-- Third-party parts are listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+- The code is free to use under the [MIT License](LICENSE). Third-party parts keep their own licenses, listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
