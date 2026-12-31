@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+__pycache__/
+.data/
+session-takes/
+.env*
+*.log
+projects/*/renders/
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.flac
+*.ogg
+*.aac
+.claude/settings.local.json

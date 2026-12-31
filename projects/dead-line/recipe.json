@@ -1,0 +1,40 @@
+{
+  "id": "dead-line", "title": "Dead Line", "artist": "soundfunc",
+  "source": "Original hook and accompaniment. Scene 4 uses Bass Drop & Chord Bounce at 144 BPM.",
+  "bpm": 144, "bars": 4, "subdiv": "8th", "duty": 0.72,
+  "melody": [
+    "A4", "A4", "E5", "REST", "C5", "B4", "A4", "REST",
+    "A4", "A4", "E5", "REST", "C5", "B4", "C5", "E5",
+    "F4", "F4", "C5", "REST", "A4", "G4", "F4", "REST",
+    "E4", "E4", "B4", "REST", "G#4", "A4", "B4", "REST"
+  ],
+  "parts": [
+    { "id": "clean", "label": "01 · Dry hook", "style": "dreamcore", "pluck": 0.9 },
+    { "id": "lift", "label": "02 · Lift on the answer", "style": "dreamcore", "leadFrom": "clean",
+      "lead": { "kind": "scoop", "on": [2,10,18,26] }, "wave": "saw", "duty": 0.84 },
+    { "id": "roots", "label": "03 · Plain chord roots", "style": "dreamcore",
+      "pluck": 0, "tuningCents": 41, "duty": 0.8,
+      "melody": [
+        "G4","G4","G4","G4","G4","G4","G4","G4",
+        "F#4","F#4","F#4","F#4","F#4","F#4","F#4","F#4",
+        "D4","D4","D4","D4","D4","D4","D4","D4",
+        "D4","D4","D4","D4","D4","D4","D4","D4"
+      ] },
+    { "id": "switch", "label": "04 · Chord replies", "style": "interleaved",
+      "leadFrom": "roots", "reply": "telephone", "bass": { "note": "E2" } },
+    { "id": "drop", "label": "05 · Redial", "style": "hardtekk", "leadFrom": "clean",
+      "lead": { "kind": "octave", "on": [6,14,22,30] },
+      "bass": { "voice": "tekk", "cycle": 32, "roots": ["A1","A1","A1","A1","A1","A1","A1","A1","F2","F2","F2","F2","E2","E2","E2","E2"] },
+      "space": { "kind": "slap", "wet": 0.15 } },
+    { "id": "steel", "label": "06 · Rust bell", "style": "metal", "leadFrom": "clean",
+      "lead": { "kind": "bell", "cycles": 62, "depth": 3.1 }, "pluck": 4, "duty": 0.59,
+      "bass": { "voice": "steel", "cycle": 16, "hits": [0, 2, 3.5, 4, 6, 8, 11, 12, 14, 15.5],
+        "roots": ["A1","A1","E2","A1","A1","F2","F2","E2","E2","E2"] },
+      "space": { "kind": "chamber", "wet": 0.28 } },
+    { "id": "lost", "label": "07 · Disconnected", "style": "rage_heavy_808", "leadFrom": "clean",
+      "lead": { "kind": "vibrato", "depth": 0.26, "hz": 4.5 }, "wave": "warm", "duty": 0.87,
+      "bass": { "voice": "sub", "cycle": 32, "hits": [0,6,8,14,16,22,24,30],
+        "roots": ["A1","A1","A1","E2","F2","F2","E2","E2"], "sustain": 0.84 },
+      "space": { "kind": "hall", "wet": 0.51 } }
+  ]
+}

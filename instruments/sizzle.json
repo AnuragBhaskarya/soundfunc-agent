@@ -1,0 +1,33 @@
+{
+  "id": "sizzle",
+  "role": "percussion",
+  "terms": [
+    {
+      "amount": 6,
+      "cycles": 145
+    },
+    {
+      "amount": 5,
+      "cycles": 79.5
+    },
+    {
+      "amount": 7,
+      "cycles": 176
+    },
+    {
+      "amount": 5,
+      "cycles": 121.75
+    },
+    {
+      "amount": 5,
+      "cycles": 32.5
+    }
+  ],
+  "rules": {
+    "cue": "Short spray above the snare.",
+    "avoid": "Under another bright call.",
+    "minGap": 0.5
+  },
+  "pitch": 29,
+  "duration": 0.16
+}

@@ -1,0 +1,14 @@
+[
+ {"id":"breath","stage":"phrase","when":"space","why":"Connect pitched notes with short transitions. Keep the rhythm audible in the attacks."},
+ {"id":"hook","stage":"phrase","when":"any","example":"after-hours/clean","why":"Keep the accented interval recognizable when the answer moves."},
+ {"id":"pocket","stage":"groove","when":"murder","why":"Repeat an identifiable attack, then move the answering low hit into an exposed gap. Recheck the answer against the rim."},
+ {"id":"pulse","stage":"groove","when":"pulse","why":"Keep a regular anchor under the moving bass. Time the oscillation to the available tail before the next strike."},
+ {"id":"weight","stage":"groove","when":"heavy","why":"Omit a kick under a low reply to distinguish weight from attack count."},
+ {"id":"abrasion","stage":"texture","when":"grit","why":"Delay the driven ramp until after the knock. Keep the underlying pitch steady."},
+ {"id":"rebound","stage":"texture","when":"pulse","why":"Keep the strike short. For longer grit extend both the bass gate and level curve, leaving room for the next hit. Change the saw lane independently of the backing."},
+ {"id":"release","stage":"form","when":"build","why":"Stop low tails before the impact. A pickup belongs to the preceding section."},
+ {"id":"strike","stage":"texture","when":"murder","why":"Trade terse metal attacks with a rough sustained low answer. Leave the backbeat exposed."},
+ {"id":"register","stage":"texture","when":"any","why":"Separate attack brightness and sustained low energy so the hook survives the drop."},
+ {"id":"return","stage":"form","when":"murder","why":"Recognize the first interval after the break. Let one missing hit make the changed ending audible."},
+ {"id":"landing","stage":"form","when":"any","why":"Use a familiar return to make the changed ending audible."}
+]

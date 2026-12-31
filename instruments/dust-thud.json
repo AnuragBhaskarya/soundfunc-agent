@@ -1,0 +1,24 @@
+{
+  "id": "dust-thud",
+  "role": "bass",
+  "terms": [
+    {
+      "amount": 15,
+      "decay": 18
+    },
+    {
+      "amount": 2.1,
+      "decay": 6,
+      "cycles": 5
+    }
+  ],
+  "rules": {
+    "cue": "Use short paired kicks and leave space on the backbeat.",
+    "avoid": "Long unbroken bass masks the kick.",
+    "styles": [
+      "rage_heavy_808",
+      "metal"
+    ],
+    "minGap": 0.5
+  }
+}

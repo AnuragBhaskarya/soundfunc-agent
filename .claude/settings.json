@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./setup.sh)",
+      "Bash(./setup.sh --light)",
+      "Bash(node mcp/studio.mjs:*)"
+    ]
+  }
+}

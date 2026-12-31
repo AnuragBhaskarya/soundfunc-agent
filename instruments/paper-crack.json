@@ -1,0 +1,29 @@
+{
+  "id": "paper-crack",
+  "role": "percussion",
+  "terms": [
+    {
+      "amount": 11,
+      "decay": 32
+    },
+    {
+      "amount": 8,
+      "cycles": 73
+    },
+    {
+      "amount": 7,
+      "cycles": 137
+    },
+    {
+      "amount": 6,
+      "cycles": 191
+    }
+  ],
+  "rules": {
+    "cue": "Put on beats two and four of a slow break.",
+    "avoid": "Fills under exposed keys.",
+    "minGap": 2
+  },
+  "pitch": 9,
+  "duration": 0.31
+}

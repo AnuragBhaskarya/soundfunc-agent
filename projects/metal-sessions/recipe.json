@@ -1,0 +1,71 @@
+{
+  "artist": "soundfunc",
+  "bars": 4,
+  "bpm": 112,
+  "id": "metal-sessions",
+  "parts": [
+    {
+      "duty": 0.63,
+      "id": "rivets-clean",
+      "label": "Rivets · Dry",
+      "melody": ["E4", "REST", "E4", "REST", "REST", "F4", "E4", "REST", "B4", "=", "REST", "REST", "G4", "REST", "F4", "REST", "E4", "REST", "E4", "REST", "REST", "F4", "E4", "REST", "D5", "REST", "B4", "REST", "G4", "REST", "REST", "REST", "C4", "REST", "C4", "REST", "REST", "D4", "C4", "REST", "G4", "=", "REST", "REST", "E4", "REST", "D4", "REST", "B3", "REST", "B3", "REST", "REST", "C4", "B3", "REST", "F4", "REST", "E4", "REST", "B3", "REST", "REST", "REST"],
+      "pluck": 1.4,
+      "style": "dreamcore",
+      "subdiv": "16th"
+    },
+    {
+      "bass": {
+        "cycle": 32,
+        "hits": [0, 2, 3.5, 4, 6, 8, 10, 11.5, 12, 13, 14, 16, 18, 19.5, 20, 22, 24, 26, 27.5, 28, 30, 30.5],
+        "roots": ["E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "E2", "F2", "E2", "C2", "C2", "C2", "C2", "C2", "B1", "B1", "B1", "B1", "B1", "B1"],
+        "sustain": 0.69
+      },
+      "id": "rivets",
+      "label": "Rivets · Metal Bass",
+      "leadFrom": "rivets-clean",
+      "style": "metal"
+    },
+    {
+      "duty": 0.77,
+      "id": "slag-clean",
+      "label": "Slag Glass · Dry",
+      "melody": ["G4", "REST", "D5", "A#4", "G4", "REST", "F4", "REST", "G4", "REST", "D5", "A#4", "G4", "REST", "D#5", "D5", "D#4", "REST", "A#4", "G4", "F4", "REST", "D#4", "REST", "D4", "REST", "A4", "F#4", "D4", "REST", "REST", "F#4"],
+      "pluck": 2.5,
+      "style": "dreamcore",
+      "subdiv": "8th"
+    },
+    {
+      "bass": {
+        "cycle": 32,
+        "roots": ["G2", "G2", "G2", "G2", "G2", "G2", "G2", "G2", "D#2", "D#2", "D#2", "D#2", "D2", "D2", "D2", "D2"]
+      },
+      "id": "slag",
+      "label": "Slag Glass · Metal Bass",
+      "leadFrom": "slag-clean",
+      "style": "metal"
+    },
+    {
+      "duty": 0.44,
+      "id": "jaw-clean",
+      "label": "Iron Jaw · Dry",
+      "melody": ["REST", "A4", "REST", "A4", "C5", "REST", "B4", "REST", "REST", "A4", "REST", "A4", "E5", "REST", "C5", "B4", "REST", "F4", "REST", "F4", "A4", "REST", "G4", "REST", "REST", "E4", "REST", "E4", "G#4", "B4", "REST", "REST"],
+      "pluck": 3.6,
+      "style": "dreamcore",
+      "subdiv": "8th"
+    },
+    {
+      "bass": {
+        "cycle": 32,
+        "hits": [0, 1.5, 3, 4, 6, 7.5, 8, 10, 11, 12, 14, 16, 17.5, 19, 20, 22, 24, 25.5, 27, 28, 30],
+        "roots": ["A1", "A1", "A1", "A1", "A1", "E2", "A1", "A1", "A1", "A1", "A1", "F2", "F2", "F2", "F2", "F2", "E2", "E2", "E2", "E2", "E2"],
+        "sustain": 0.8
+      },
+      "id": "jaw",
+      "label": "Iron Jaw · Metal Bass",
+      "leadFrom": "jaw-clean",
+      "style": "metal"
+    }
+  ],
+  "source": "Original",
+  "title": "Metal Bass"
+}

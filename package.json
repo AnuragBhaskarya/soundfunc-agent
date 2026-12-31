@@ -1,0 +1,22 @@
+{
+  "name": "soundfunc-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make beats and vertical music videos out of math, by talking to Claude.",
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "setup": "./setup.sh",
+    "test": "SF_AUDIO_ONLY=1 node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@napi-rs/canvas": "1.2.1",
+    "@tonaljs/note": "4.14.2",
+    "@tonaljs/scale": "4.17.2",
+    "@tonejs/midi": "2.0.28",
+    "esbuild": "0.28.2",
+    "three": "0.188.0",
+    "zod": "3.25.76"
+  }
+}

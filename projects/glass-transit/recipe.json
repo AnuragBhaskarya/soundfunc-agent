@@ -1,0 +1,194 @@
+{
+  "bars": 4,
+  "subdiv": "8th",
+  "melody": [
+    "E4",
+    "B4",
+    "G4",
+    "E4",
+    "REST",
+    "F#4",
+    "G4",
+    "D#4",
+    "E4",
+    "B4",
+    "G4",
+    "E4",
+    "REST",
+    "C5",
+    "B4",
+    "REST",
+    "C4",
+    "B4",
+    "G4",
+    "E4",
+    "REST",
+    "F#4",
+    "G4",
+    "D#4",
+    "B3",
+    "A4",
+    "F#4",
+    "D#4",
+    "REST",
+    "E4",
+    "=",
+    "REST"
+  ],
+  "id": "glass-transit",
+  "title": "Glass Transit",
+  "bpm": 162,
+  "artist": "soundfunc",
+  "source": "Original hook study",
+  "evidence": {
+    "anchors": [
+      1,
+      2,
+      9,
+      10,
+      13
+    ],
+    "signal": {
+      "heard": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        9,
+        10,
+        13,
+        14,
+        17,
+        18,
+        21,
+        22,
+        23,
+        25,
+        26,
+        29
+      ],
+      "masked": [
+        0,
+        3,
+        8,
+        11,
+        16,
+        19,
+        24,
+        27
+      ],
+      "lost": [
+        0,
+        3,
+        8,
+        11,
+        16,
+        19,
+        24,
+        27
+      ],
+      "kickEighths": [
+        0,
+        3,
+        8,
+        11,
+        16,
+        19,
+        24,
+        27
+      ]
+    },
+    "warnings": [
+      "Signal removes these cell attacks on every pass: 0, 3, 8, 11, 16, 19, 24, 27"
+    ]
+  },
+  "parts": [
+    {
+      "duty": 0.84,
+      "pluck": 2.2,
+      "id": "pure",
+      "label": "01 · Pure melody",
+      "style": "dreamcore",
+      "wave": "warm"
+    },
+    {
+      "leadFrom": "pure",
+      "id": "signal",
+      "label": "02 · Signal bass",
+      "style": "interleaved",
+      "wave": "raw",
+      "rhythm": [
+        "1133331122333333",
+        "1133331122333333",
+        "1133331122333333",
+        "1133331122334444"
+      ],
+      "bass": {
+        "note": "E2"
+      }
+    },
+    {
+      "leadFrom": "pure",
+      "id": "bounce",
+      "label": "03 · Heavy 808",
+      "style": "rage_heavy_808",
+      "wave": "warm",
+      "bass": {
+        "note": "E2",
+        "cycle": 16,
+        "hits": [
+          0,
+          3,
+          6,
+          9,
+          12
+        ],
+        "sustain": 0.95
+      }
+    },
+    {
+      "duty": 0.62,
+      "hats": [
+        1,
+        5,
+        9,
+        13,
+        15,
+        17,
+        21,
+        25,
+        29,
+        31,
+        31.5
+      ],
+      "leadFrom": "pure",
+      "id": "tekk",
+      "label": "04 · Hardtekk",
+      "style": "hardtekk",
+      "percussion": "rim",
+      "bass": {
+        "voice": "tekk",
+        "note": "E2",
+        "cycle": 8,
+        "hits": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "sustain": 0.76
+      },
+      "snares": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ]
+    }
+  ]
+}

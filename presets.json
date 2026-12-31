@@ -1,0 +1,95 @@
+[
+  {
+    "id": "bass-bounce",
+    "label": "Bass Drop & Chord Bounce (129 BPM)",
+    "unit": 0.46511627906976744,
+    "display": "piecewise(d < 0.5, 0/0, d < 1.5, piecewise(v < 0.8, -13 + 21 * exp(-8 * v), 0/0), d < 2.5, piecewise(v < 0.75, 7 + 6 * exp(-6 * v) + 2.5 * sin(170 * pi * v), 0/0), d < 3.5, piecewise(v < 0.8, r + 12 + 4 * (mod(floor(24 * x), 3) > 0.5) + (3 + a) * (mod(floor(24 * x), 3) > 1.5), 0/0), d < 4.5, piecewise(u < 0.8, 15 + 4 * exp(-6 * u) + 2 * sin(90 * pi * u), 0/0), 0/0)/7.79",
+    "defs": [
+      ["d", "mod(floor(piecewise(x < -6, 11333311, x < -4, 22333333, x < -2, 11333311, x < 0, 22333333, x < 2, 11333311, x < 4, 22333333, x < 6, 11333311, 22334444)/10^(7 - floor(4 * mod(x, 2)))), 10)"],
+      ["u", "mod(4 * x, 1)"],
+      ["v", "mod(2 * x, 1)"],
+      ["r", "piecewise(x < -4, 2, x < 0, 1, -3)"],
+      ["a", "(x > -4) * (x < 0)"]
+    ]
+  },
+  {
+    "id": "dreamcore",
+    "label": "Dreamcore Pluck & Strum (129 BPM)",
+    "unit": 0.46511627906976744,
+    "display": "piecewise((M(k) > 0.5) * (late + (v < 0.88) + (abs(M(j + 1) - M(j)) < 0.5) > 0.5) > 0.5, M(k) - 3 + 2.5 * (late + (abs(M(k) - M(k - 1)) > 0.5) > 0.5) * exp(-18 * t), 0/0)/7.79",
+    "defs": [
+      ["v", "mod(2 * x, 1)"],
+      ["M(i)", "mod(floor(piecewise(i < 8, 1721242628282828, i < 16, 1620242628282828, i < 24, 1216192123210000, 1216192123210000)/10^(14 - 2 * mod(i, 8))), 100)"],
+      ["j", "floor(2 * x) + 16"],
+      ["late", "(j > 15.5)"],
+      ["b", "mod(4 * x, 16)"],
+      ["slot", "piecewise(b < 6, floor(b/2), b < 8, floor(b) - 3, 5)"],
+      ["st", "piecewise(b < 6, 2 * floor(b/2), b < 8, floor(b), 8)"],
+      ["k", "piecewise(late > 0.5, 8 * floor(j/8) + slot, j)"],
+      ["t", "piecewise(late > 0.5, (b - st)/2, v)"]
+    ]
+  },
+  {
+    "id": "drift-phonk",
+    "label": "Drift Phonk · Cowbell + 808 (136 BPM)",
+    "unit": 0.4411764705882353,
+    "display": "piecewise(d < 0.5, 0/0, d < 1.5, piecewise(v < 0.88, -16 + 24 * exp(-10 * v), 0/0), d < 2.5, piecewise(v < 0.78, 7 + 6 * exp(-6 * v) + 2.5 * sin(170 * pi * v), 0/0), d < 3.5, piecewise(v < 0.85, C(j) - 2 + 5 * exp(-18 * v) + 2.2 * sin(140 * pi * v) * exp(-5 * v), 0/0), d < 4.5, piecewise(u < 0.72, 16 + 3 * exp(-7 * u) + 2 * sin(100 * pi * u), 0/0), 0/0)/7.79",
+    "defs": [
+      ["d", "mod(floor(piecewise(x < -6, 13312343, x < -4, 13342313, x < -2, 13312343, x < 0, 13342344, x < 2, 13312343, x < 4, 13342313, x < 6, 13312343, 13342244)/10^(7 - floor(4 * mod(x, 2)))), 10)"],
+      ["C(i)", "mod(floor(piecewise(i < 8, 1919221924221917, i < 16, 1919222426242219, i < 24, 1919221924221917, 1517192224221917)/10^(14 - 2 * mod(i, 8))), 100)"],
+      ["j", "floor(2 * x) + 16"],
+      ["u", "mod(4 * x, 1)"],
+      ["v", "mod(2 * x, 1)"]
+    ]
+  },
+  {
+    "id": "murder-phonk",
+    "label": "Murder Phonk · Bass Heavy Drop (142 BPM)",
+    "unit": 0.4225352112676056,
+    "display": "piecewise(d < 0.5, 0/0, d < 1.5, piecewise(v < 0.9, -17 + 25 * exp(-9 * v), 0/0), d < 2.5, piecewise(v < 0.78, 8 + 5 * exp(-6 * v) + 2.8 * sin(180 * pi * v), 0/0), d < 3.5, piecewise(v < 0.82, C(j) - 1 + 4.5 * exp(-16 * v) + 2.4 * sin(135 * pi * v) * exp(-5 * v), 0/0), d < 4.5, piecewise(u < 0.68, 17 + 3 * exp(-8 * u) + 2 * sin(110 * pi * u), 0/0), piecewise(mod(8 * x, 1) < 0.65, 19 + 2 * sin(140 * pi * mod(8 * x, 1)), 0/0))/7.79",
+    "defs": [
+      ["d", "mod(floor(piecewise(x < -6, 30302343, x < -4, 30332355, x < -2, 13302343, x < 0, 13342550, x < 2, 11312343, x < 4, 13342315, x < 6, 11312343, 13242555)/10^(7 - floor(4 * mod(x, 2)))), 10)"],
+      ["C(i)", "mod(floor(piecewise(i < 8, 2223252223221918, i < 16, 2223252725232219, i < 24, 2223252218192223, 2223252725232219)/10^(14 - 2 * mod(i, 8))), 100)"],
+      ["j", "floor(2 * x) + 16"],
+      ["u", "mod(4 * x, 1)"],
+      ["v", "mod(2 * x, 1)"]
+    ]
+  },
+  {
+    "id": "kordhell-phonk",
+    "label": "Kordhell Style · Sub & Cowbell (130 BPM)",
+    "unit": 0.46153846153846156,
+    "display": "piecewise(d < 0.5, 0/0, d < 1.5, piecewise(v < 0.88, -15 + 23 * exp(-9 * v), 0/0), d < 2.5, piecewise(v < 0.75, 7 + 6 * exp(-6 * v) + 2.5 * sin(170 * pi * v), 0/0), d < 3.5, piecewise(v < 0.85, B(j) - 14 + 8 * exp(-20 * v), 0/0), piecewise(v < 0.82, C(j) + 4 * exp(-16 * v) + 2.2 * sin(145 * pi * v) * exp(-5 * v), 0/0))/7.79",
+    "defs": [
+      ["d", "mod(floor(piecewise(x < -6, 13142434, x < -4, 13342413, x < -2, 13142434, x < 0, 13342444, x < 2, 13142434, x < 4, 13342413, x < 6, 13142434, 13342224)/10^(7 - floor(4 * mod(x, 2)))), 10)"],
+      ["B(i)", "mod(floor(piecewise(i < 8, 1212121215151414, i < 16, 1212121217171515, i < 24, 1212121215151414, 1010101012121414)/10^(14 - 2 * mod(i, 8))), 100)"],
+      ["C(i)", "mod(floor(piecewise(i < 8, 1922241926242219, i < 16, 1922242726242219, i < 24, 1922241926242219, 1719222426242219)/10^(14 - 2 * mod(i, 8))), 100)"],
+      ["j", "floor(2 * x) + 16"],
+      ["v", "mod(2 * x, 1)"]
+    ]
+  },
+  {
+    "id": "brazil-phonk",
+    "label": "Brazilian Phonk · 808 Bounce (132 BPM)",
+    "unit": 0.45454545454545453,
+    "display": "piecewise(d < 0.5, 0/0, d < 1.5, piecewise(v < 0.9, -16 + 26 * exp(-11 * v), 0/0), d < 2.5, piecewise(v < 0.72, 8 + 5 * exp(-7 * v) + 2.5 * sin(165 * pi * v), 0/0), d < 3.5, piecewise(u < 0.78, C(j) + 5 * exp(-18 * u) + 2 * sin(130 * pi * u) * exp(-6 * u), 0/0), piecewise(u < 0.65, 18 + 3 * exp(-9 * u) + 2 * sin(95 * pi * u), 0/0))/7.79",
+    "defs": [
+      ["d", "mod(floor(piecewise(x < -6, 10310323, x < -4, 10310234, x < -2, 10310323, x < 0, 10312234, x < 2, 10310323, x < 4, 10310234, x < 6, 10310323, 13231234)/10^(7 - floor(4 * mod(x, 2)))), 10)"],
+      ["C(i)", "mod(floor(piecewise(i < 8, 2222252222252725, i < 16, 2222252224221922, i < 24, 2222252222252725, 2225272927252219)/10^(14 - 2 * mod(i, 8))), 100)"],
+      ["j", "floor(2 * x) + 16"],
+      ["u", "mod(4 * x, 1)"],
+      ["v", "mod(2 * x, 1)"]
+    ]
+  },
+  {
+    "id": "nightdrive-drop",
+    "label": "Nightdrive · Sub Bass → Melody (120 BPM)",
+    "unit": 0.5,
+    "display": "piecewise(d < 0.5, 0/0, d < 1.5, piecewise(v < 0.85, -15 + 22 * exp(-9 * v), 0/0), d < 2.5, piecewise(v < 0.76, 7 + 6 * exp(-6 * v) + 2.5 * sin(170 * pi * v), 0/0), d < 3.5, piecewise(v < 0.88, r - 12 + 3 * exp(-15 * v), 0/0), piecewise(v < 0.85, r + 12 + 3 * (mod(floor(24 * x), 3) > 0.5) + 7 * (mod(floor(24 * x), 3) > 1.5), 0/0))/7.79",
+    "defs": [
+      ["d", "mod(floor(piecewise(x < -6, 13331333, x < -4, 13332333, x < -2, 13331333, x < 0, 13332330, x < 2, 14442444, x < 4, 14442414, x < 6, 14442444, 14442422)/10^(7 - floor(4 * mod(x, 2)))), 10)"],
+      ["v", "mod(2 * x, 1)"],
+      ["r", "piecewise(x < -4, 4, x < 0, 0, x < 4, 2, -1)"]
+    ]
+  }
+]

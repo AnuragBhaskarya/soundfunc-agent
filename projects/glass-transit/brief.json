@@ -1,0 +1,10 @@
+{
+  "id": "glass-transit", "title": "Glass Transit", "bpm": 162, "root": "E2",
+  "anchors": [1, 2, 9, 10, 13],
+  "melody": [
+    "E4", "B4", "G4", "E4", "REST", "F#4", "G4", "D#4",
+    "E4", "B4", "G4", "E4", "REST", "C5", "B4", "REST",
+    "C4", "B4", "G4", "E4", "REST", "F#4", "G4", "D#4",
+    "B3", "A4", "F#4", "D#4", "REST", "E4", "=", "REST"
+  ]
+}

@@ -1,0 +1,13 @@
+soundfunc — Third-Party Software Notices
+==========================================
+
+1. mp4-muxer 5.2.2 - MIT License
+   File: vendor/mp4-muxer/mp4-muxer.mjs (license beside it)
+   Source: https://github.com/Vanilagy/mp4-muxer
+
+2. STIX Two Math - SIL Open Font License 1.1
+   File: vendor/stix/STIXTwoMath.woff2 (license beside it)
+   Source: https://github.com/stipub/stixfonts
+
+setup.sh downloads npm packages, PyTorch, Demucs and Basic Pitch from their own
+publishers. They are not part of this repository and keep their own licenses.

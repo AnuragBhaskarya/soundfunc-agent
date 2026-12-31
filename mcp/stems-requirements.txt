@@ -1,0 +1,12 @@
+dora_search==0.1.13
+einops==0.8.2
+julius==0.2.8
+librosa==1.1.0
+mir_eval==0.8.2
+numpy==2.5.5
+onnxruntime==1.32.0
+openunmix==1.3.0
+pretty_midi==0.2.11.post0
+PyYAML==6.0.5
+scipy==1.18.1
+tqdm==4.70.2

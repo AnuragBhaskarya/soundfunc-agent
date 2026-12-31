@@ -1,0 +1,24 @@
+{
+  "id": "felt-keys",
+  "role": "lead",
+  "terms": [
+    {
+      "amount": 1.4,
+      "decay": 9,
+      "cycles": 10
+    },
+    {
+      "amount": -0.38,
+      "decay": 4
+    }
+  ],
+  "rules": {
+    "cue": "Let a soft attack mark the beginning of a tied note.",
+    "avoid": "Heavy distortion masks the short flutter.",
+    "bpm": [
+      65,
+      190
+    ],
+    "minGap": 0.5
+  }
+}

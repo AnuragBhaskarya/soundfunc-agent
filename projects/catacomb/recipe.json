@@ -1,0 +1,37 @@
+{
+  "id": "catacomb",
+  "title": "Catacomb",
+  "artist": "soundfunc",
+  "key": "D harmonic minor",
+  "source": "Original",
+  "bpm": 144,
+  "bars": 4,
+  "subdiv": "16th",
+  "duty": 0.72,
+  "pluck": 1.8,
+  "melody": [
+    "D5", "=", "REST", "A4", "REST", "F5", "E5", "REST", "D5", "=", "REST", "C#5", "D5", "REST", "A4", "REST",
+    "A#4", "=", "REST", "F4", "REST", "D5", "C#5", "REST", "A4", "=", "=", "REST", "REST", "C#5", "E5", "REST",
+    "D5", "=", "REST", "A4", "REST", "F5", "E5", "REST", "A5", "=", "G5", "F5", "E5", "REST", "D5", "REST",
+    "C#5", "=", "REST", "A4", "REST", "E5", "D5", "REST", "C#5", "=", "REST", "A#4", "A4", "REST", "C#5", "REST"
+  ],
+  "parts": [
+    {
+      "id": "vault",
+      "label": "Drill · Vault (4 bars)",
+      "style": "rage_heavy_808",
+      "bass": {
+        "cycle": 32,
+        "hits":  [0, 2.5, 5.5, 7, 8, 11, 14, 15.5, 16, 19, 21.5, 23, 24, 27, 29.5, 30.5],
+        "roots": ["D2", "D2", "D2", "A1", "A#1", "A#1", "A1", "C#2", "D2", "D2", "F2", "D2", "A1", "A1", "A1", "C#2"],
+        "sustain": 0.83
+      },
+      "snares": [4, 12, 15, 20, 27.5, 30]
+    },
+    {
+      "id": "bells",
+      "label": "Hollow bells (4 bars)",
+      "style": "dreamcore"
+    }
+  ]
+}

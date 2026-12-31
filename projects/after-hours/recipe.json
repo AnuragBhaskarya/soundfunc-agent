@@ -1,0 +1,224 @@
+{
+  "id": "after-hours",
+  "title": "After Hours",
+  "artist": "soundfunc",
+  "source": "Original",
+  "bpm": 148,
+  "bars": 2,
+  "subdiv": "8th",
+  "melody": [
+    "E4",
+    "REST",
+    "B4",
+    "G4",
+    "REST",
+    "F#4",
+    "E4",
+    "REST",
+    "E4",
+    "REST",
+    "B4",
+    "C5",
+    "REST",
+    "G4",
+    "F#4",
+    "REST"
+  ],
+  "parts": [
+    {
+      "id": "clean",
+      "label": "Dry motif",
+      "style": "dreamcore",
+      "pluck": 0.8,
+      "duty": 0.76
+    },
+    {
+      "id": "scoop",
+      "label": "Low pickup",
+      "style": "dreamcore",
+      "leadFrom": "clean",
+      "lead": {
+        "kind": "scoop",
+        "depth": 5,
+        "on": [
+          2,
+          10
+        ]
+      },
+      "duty": 0.84,
+      "pluck": 0,
+      "wave": "saw"
+    },
+    {
+      "id": "glass",
+      "label": "Glass keys",
+      "style": "dreamcore",
+      "leadFrom": "clean",
+      "lead": {
+        "kind": "glass",
+        "depth": 2.8
+      },
+      "duty": 0.75,
+      "pluck": 1,
+      "wave": "sine"
+    },
+    {
+      "id": "octave",
+      "label": "Pixel jump",
+      "style": "dreamcore",
+      "leadFrom": "clean",
+      "lead": {
+        "kind": "octave",
+        "on": [
+          3,
+          11
+        ]
+      },
+      "duty": 0.81,
+      "pluck": 0.6,
+      "wave": "square"
+    },
+    {
+      "id": "siren",
+      "label": "Warning call",
+      "style": "dreamcore",
+      "leadFrom": "clean",
+      "lead": {
+        "kind": "siren",
+        "depth": 7,
+        "on": [
+          11
+        ]
+      },
+      "duty": 0.94,
+      "pluck": 0,
+      "wave": "organ"
+    },
+    {
+      "id": "fall",
+      "label": "Tape fall",
+      "style": "dreamcore",
+      "leadFrom": "clean",
+      "lead": {
+        "kind": "fall",
+        "depth": 12,
+        "on": [
+          6,
+          14
+        ]
+      },
+      "duty": 0.95,
+      "pluck": 0,
+      "wave": "warm"
+    },
+    {
+      "id": "rubber",
+      "label": "Rubber rebound",
+      "style": "rage_heavy_808",
+      "leadFrom": "clean",
+      "bass": {
+        "voice": "rubber",
+        "note": "E2",
+        "cycle": 8,
+        "hits": [
+          0,
+          3,
+          5.5
+        ],
+        "sustain": 0.83
+      }
+    },
+    {
+      "id": "growl",
+      "label": "Motor bass",
+      "style": "rage_heavy_808",
+      "leadFrom": "clean",
+      "bass": {
+        "voice": "growl",
+        "note": "E2",
+        "cycle": 8,
+        "hits": [
+          0,
+          4,
+          6
+        ],
+        "sustain": 0.78
+      }
+    },
+    {
+      "id": "rim",
+      "label": "Wood rim",
+      "style": "rage_heavy_808",
+      "leadFrom": "clean",
+      "bass": {
+        "voice": "bounce",
+        "note": "E2",
+        "cycle": 8,
+        "hits": [
+          0,
+          3,
+          6
+        ],
+        "sustain": 0.7
+      },
+      "percussion": "rim",
+      "snares": [
+        3,
+        7,
+        11,
+        15
+      ]
+    },
+    {
+      "id": "clap",
+      "label": "Split clap",
+      "style": "rage_heavy_808",
+      "leadFrom": "clean",
+      "bass": {
+        "voice": "bounce",
+        "note": "E2",
+        "cycle": 8,
+        "hits": [
+          0,
+          3,
+          6
+        ],
+        "sustain": 0.7
+      },
+      "percussion": "clap",
+      "snares": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "tick",
+      "label": "Needle hats",
+      "style": "rage_heavy_808",
+      "leadFrom": "clean",
+      "bass": {
+        "voice": "bounce",
+        "note": "E2",
+        "cycle": 8,
+        "hits": [
+          0,
+          3,
+          6
+        ],
+        "sustain": 0.7
+      },
+      "percussion": "tick",
+      "snares": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        15.5
+      ]
+    }
+  ]
+}

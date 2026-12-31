@@ -1,0 +1,12 @@
+{
+ "melody":{"bpm":110,"key":"A minor","density":0.62,"leads":["pluck","vibrato","glass","felt-keys","scoop"],"direction":"Keep a singable contour. Change where the final phrase breathes."},
+ "dreamcore":{"bpm":94,"key":"D major","density":0.64,"leads":["glass","vibrato","pluck"],"direction":"Hold two shared tones as the lowest note changes. Leave the turn audible through the room."},
+ "backroom":{"bpm":84,"key":"C lydian","density":0.42,"leads":["vibrato","pluck","glass"],"direction":"Use a still anchor against a moving semitone. Save a long empty space for the tail."},
+ "phonk":{"bpm":148,"key":"D phrygian","density":0.61,"leads":["cowbell","bell","pluck","scoop","glass","felt-keys"],"bass":["bounce","rubber","growl"],"accents":[0,3,6],"direction":"Leave beat three to the backbeat. Let short metal calls alternate with the 808. Delay one answer before the loop turns.","bounce":0.78},
+ "hardtekk":{"bpm":178,"key":"F# minor","density":0.5,"leads":["pluck","bell","glass","scoop","vibrato","felt-keys"],"bass":["pulse","undertow","tekk","steel"],"accents":[0,2,4,6],"direction":"Keep four clear attacks. Let the tail pulse between kicks. Put the hook in the gaps and use a shorter last pickup.","bounce":0.75},
+ "drill":{"bpm":142,"key":"C harmonic_minor","density":0.45,"leads":["glass","pluck","scoop"],"bass":["sub","bounce","rubber"],"accents":[0,3.5,5.5],"direction":"Displace the low answer by a sixteenth while the snare keeps the listener oriented."},
+ "metal":{"bpm":165,"key":"E phrygian","density":0.69,"leads":["pluck","scoop","bell"],"bass":["steel","tekk"],"accents":[0,2,3.5,4,6],"direction":"Choke the low note before the double. Contrast repeated stabs with one open leap."},
+ "house":{"bpm":124,"key":"G dorian","density":0.53,"leads":["pluck","glass","vibrato"],"bass":["bounce","sub"],"accents":[0,2,4,6],"direction":"Use beat two and four as anchors and anticipate one chord change."},
+ "drift":{"bpm":160,"key":"F phrygian","density":0.61,"leads":["cowbell","bell","octave","scoop"],"bass":["rubber","bounce","growl"],"accents":[0,3,6],"direction":"Keep clipped metallic notes in the gaps around a sliding low reply.","bounce":0.87,"base":"phonk"},
+ "hardwave":{"bpm":146,"key":"G# minor","density":0.38,"leads":["glass","scoop","vibrato","felt-keys"],"bass":["sub","rubber"],"accents":[0,3.5,5.5],"direction":"Leave room for a wide, sustained call against a half-time low answer.","base":"drill","bounce":0.48}
+}

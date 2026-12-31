@@ -1,0 +1,55 @@
+{
+  "artist": "soundfunc",
+  "bars": 4,
+  "bpm": 88,
+  "id": "backrooms-sessions",
+  "parts": [
+    {
+      "duty": 0.77,
+      "id": "exit-clean",
+      "label": "Exit 04 · Dry",
+      "melody": ["B3", "F#4", "D4", "REST", "C#4", "F#4", "B3", "REST", "B3", "F#4", "D4", "REST", "C#4", "A4", "F#4", "REST", "G3", "D4", "B3", "REST", "A3", "D4", "G3", "REST", "F#3", "C#4", "A3", "REST", "G3", "=", "REST", "REST"],
+      "pluck": 0.52,
+      "style": "dreamcore",
+      "subdiv": "8th"
+    },
+    {
+      "id": "exit",
+      "label": "Exit 04 · Backrooms",
+      "leadFrom": "exit-clean",
+      "style": "backroom"
+    },
+    {
+      "duty": 0.63,
+      "id": "pool-clean",
+      "label": "Empty Pool · Dry",
+      "melody": ["D4", "A4", "E5", "D4", "A4", "E5", "D4", "A4", "F5", "D4", "A4", "E5", "D4", "A4", "C5", "REST", "A#3", "F4", "C5", "A#3", "F4", "C5", "A#3", "F4", "A3", "E4", "C5", "A3", "E4", "A#4", "A4", "REST"],
+      "pluck": 0.8,
+      "style": "dreamcore",
+      "subdiv": "8th"
+    },
+    {
+      "id": "pool",
+      "label": "Empty Pool · Backrooms",
+      "leadFrom": "pool-clean",
+      "style": "backroom"
+    },
+    {
+      "duty": 0.9,
+      "id": "lift-clean",
+      "label": "Service Lift · Dry",
+      "melody": ["C#4", "=", "=", "REST", "G#4", "=", "A4", "G#4", "E4", "=", "REST", "REST", "D4", "=", "REST", "REST", "C#4", "=", "=", "REST", "E4", "=", "F#4", "E4", "B3", "=", "REST", "REST", "D4", "C#4", "REST", "REST"],
+      "pluck": 0.35,
+      "style": "dreamcore",
+      "subdiv": "8th"
+    },
+    {
+      "id": "lift",
+      "label": "Service Lift · Backrooms",
+      "leadFrom": "lift-clean",
+      "style": "backroom"
+    }
+  ],
+  "source": "Original",
+  "title": "Backrooms"
+}
